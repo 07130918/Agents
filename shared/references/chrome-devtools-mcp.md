@@ -7,7 +7,7 @@ UIの変更完了を「コード上は正しい」ではなく「ブラウザで
 ## ブラウザの選択と接続
 
 - Codex desktopではComputer Useのブラウザ一覧からBraveを選ぶ。`cua_repl` が使える場合は一覧にあるBraveのIDで接続し、Chromeや内蔵ブラウザのIDを流用しない。未接続ならSettings > Computer UseでBraveを有効にし、普段のプロファイルに拡張を接続するよう案内する。
-- Claude CodeではBraveに接続したClaude in Chrome拡張を使う。`/chrome` の `Select browser…` でBraveを選び、必要なら `Enabled by default` を有効にする。`--chrome` は連携機能の名前であり、Google Chromeを選ぶ指示として扱わない。
+- Claude CodeではBraveに接続したClaude in Chrome拡張を使う。`/chrome` のメニューで接続先にBraveを選び、必要なら既定で有効にする設定をオンにする (メニューの表示名はバージョンで変わるため、画面の表示に従う)。`--chrome` は連携機能の名前であり、Google Chromeを選ぶ指示として扱わない。
 - 既存のログイン状態・パスワードマネージャーを利用できるプロファイルを維持する。接続できないときにChromeや別プロファイルを起動して再ログインを求めず、必要な接続操作を具体的に案内する。
 - ログイン不要のlocalhost確認とproject既存のe2e testは例外とし、実行環境の共有プレビュー(T3 Codeの`preview_*`等)、Playwright等の隔離ブラウザ、headlessで実行してよい。Brave接続用に登録したDevTools MCPの設定は変えない。
 

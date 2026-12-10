@@ -1,11 +1,10 @@
 # nextjs-drizzle-patterns
 
-Next.js App Router と Drizzle ORM を組み合わせた MySQL アプリで、API 実装、schema 変更、migration、Knex から Drizzle への移行、CI/CD 上の migration 実行を扱うための workflow。
+Next.js App Router と Drizzle ORM を組み合わせた MySQL アプリで、API 実装、schema 変更、migration、CI/CD 上の migration 実行を扱うための workflow。
 
 ## 使う場面
 
-- Next.js / Drizzle / MySQL / drizzle-kit / `sql/drizzle` / `src/lib/db/schema.ts` に関する実装・修正・レビュー。
-- Knex query や `@/lib/knex` 依存を Drizzle query に移行する作業。
+- Next.js / Drizzle / MySQL / drizzle-kit、Drizzle schema・migration 出力先に関する実装・修正・レビュー。
 - DB migration を Cloud Build、Cloud Run Job、GitHub Actions、Docker image で実行する設計確認。
 - Zod request / response schema、Drizzle schema、SQL migration、ドキュメントの整合性を確認する作業。
 - Prisma 固有の設計は対象外。Chakra UI 部品は `react-chakra-ui`、一般的な CI 調査は `github-actions-ops` を優先する。
@@ -36,9 +35,9 @@ Next.js App Router と Drizzle ORM を組み合わせた MySQL アプリで、AP
 
 1. `package.json` で Next.js、Drizzle、drizzle-kit、test runner、DB client を確認する。
 2. `drizzle.config.*` と migration 出力先を確認する。
-3. `src/lib/db/schema.ts`、query helper、API route、Zod schema の責務分離を確認する。
+3. Drizzle schema (例: `src/lib/db/schema.ts`)、query helper、API route、Zod schema の責務分離を確認する。
 4. 既存 migration の命名、生成 SQL、meta snapshot、bootstrap SQL の扱いを読む。
-5. `@/lib/knex`、`Knex` type、raw SQL が残っていないか確認する。
+5. raw SQL が残っていないか確認する。
 
 ### 2. Drizzle schema を変更する
 
@@ -56,10 +55,8 @@ Next.js App Router と Drizzle ORM を組み合わせた MySQL アプリで、AP
 - rollback が必要な repository では、FK 制約、index、view、generated column を含めて戻せるか確認する。
 - 本番 DB に直接 `ALTER TABLE` しない。必ず migration と deploy pipeline に載せる。
 
-### 4. Knex から Drizzle に移行する
+### 4. query を書く
 
-- `getKnex()` の共有 singleton や `Knex` 型 import を query 層から消す。
-- `select`、`insert`、`update`、`delete` は Drizzle query builder に寄せる。
 - JOIN は明示的に書き、N+1 と cartesian product を避ける。
 - 集計は MySQL の timezone / week rule 依存が要件と合うか確認する。曖昧ならアプリ側集計も検討する。
 - raw SQL が必要な場合は、型と binding を明示し、ユーザー入力を文字列連結しない。
@@ -104,7 +101,6 @@ Next.js App Router と Drizzle ORM を組み合わせた MySQL アプリで、AP
 - `drizzle-kit migrate` が落ちたら、先に適用中の SQL、現在の `__drizzle_migrations`、DB の実 schema を確認する。
 - Docker / Cloud Build 上だけ落ちる場合は、migration target に必要 file が copy されているか確認する。
 - CI が長い場合は、Drizzle migration check / migration image build を独立 job に分離できるか確認する。
-- main rebase 後に壊れた場合は、Knex 削除や schema path 変更を疑い、古い import を先に消す。
 
 ## 関連 skill
 
@@ -117,7 +113,6 @@ Next.js App Router と Drizzle ORM を組み合わせた MySQL アプリで、AP
 発火すべき:
 
 - Next.js の Drizzle schema にカラムを追加して migration を作りたい。
-- `@/lib/knex` 依存の query を Drizzle に移行して。
 - Cloud Run Job で drizzle-kit migration を実行する設計をレビューして。
 - `src/lib/db/schema.ts` と Zod response schema のズレを直したい。
 - Drizzle の migration image を CI で build する job を追加したい。

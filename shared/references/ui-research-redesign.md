@@ -442,7 +442,6 @@ material な Business SaaS 変更では、現場担当と運用担当が同じ�
 
 - プロジェクト固有 frontend skill — token、共通 component、framework 規約
 - `frontend-design` — visual direction と仕上げ
-- `react-chakra-ui` — Chakra UI v3 の component API
 - `chrome-devtools-mcp` — 実ブラウザ検証
 - `figma-to-code` — Figma が正典の場合の実装
 - `principle-of-programming-reviewer` — PR 前の構造レビュー

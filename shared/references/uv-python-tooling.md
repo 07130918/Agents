@@ -49,7 +49,7 @@ uv run black src/
 uv run mypy src/
 ```
 
-`uv run` は仮想環境を意識せず実行できる (毎回 `uv sync --check` 相当が走る)。
+`uv run` は仮想環境を意識せず実行できる (実行前に毎回 lock とプロジェクト環境の更新が走る)。
 
 ### ツール (one-shot)
 
@@ -84,8 +84,8 @@ uv tool install pre-commit    # ユーザー全体にインストール
 | 症状 | 原因 | 対処 |
 |---|---|---|
 | `ModuleNotFoundError` なのに pyproject.toml に書いてある | `.venv` が古い | `uv sync` で再構築 |
-| `uv run` が遅い | lock チェックが毎回走る | 短時間連続実行は `source .venv/bin/activate` 後に `python` 直接実行 |
-| `uv.lock` 競合 | 別ブランチで依存追加 | `uv lock --upgrade` で解決後に `uv sync` |
+| `uv run` が遅い | 実行のたびに lock と環境の同期が走る | 依存を変えていない連続実行は `uv run --no-sync` を使う |
+| `uv.lock` 競合 | 別ブランチで依存追加 | `pyproject.toml` の衝突を解消し、`uv lock` (`--upgrade` なし) で再解決してから `uv sync` |
 | Python バージョン警告 | `pyproject.toml` の `requires-python` と `.python-version` 不一致 | どちらかに合わせる |
 
 ## .python-version
@@ -139,7 +139,7 @@ uv run black src/
 uv run mypy src/
 ```
 
-`uv run` は仮想環境を意識せず実行できる (毎回 `uv sync --check` 相当が走る)。
+`uv run` は仮想環境を意識せず実行できる (実行前に毎回 lock とプロジェクト環境の更新が走る)。
 
 ### ツール (one-shot)
 
@@ -174,8 +174,8 @@ uv tool install pre-commit    # ユーザー全体にインストール
 | 症状 | 原因 | 対処 |
 |---|---|---|
 | `ModuleNotFoundError` なのに pyproject.toml に書いてある | `.venv` が古い | `uv sync` で再構築 |
-| `uv run` が遅い | lock チェックが毎回走る | 短時間連続実行は `source .venv/bin/activate` 後に `python` 直接実行 |
-| `uv.lock` 競合 | 別ブランチで依存追加 | `uv lock --upgrade` で解決後に `uv sync` |
+| `uv run` が遅い | 実行のたびに lock と環境の同期が走る | 依存を変えていない連続実行は `uv run --no-sync` を使う |
+| `uv.lock` 競合 | 別ブランチで依存追加 | `pyproject.toml` の衝突を解消し、`uv lock` (`--upgrade` なし) で再解決してから `uv sync` |
 | Python バージョン警告 | `pyproject.toml` の `requires-python` と `.python-version` 不一致 | どちらかに合わせる |
 
 ## .python-version

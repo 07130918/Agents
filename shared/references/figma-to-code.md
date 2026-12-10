@@ -11,50 +11,33 @@ Figmaデザインを起点にフロントエンド実装を行うパターン集
 
 ## 標準取得フロー
 
-### 1. Figma URLからコンテキスト取得
-Figma URL `https://www.figma.com/design/<fileKey>/...?node-id=<nodeId>` から:
+### 1. 使う tool を確認する
+Figma MCP は接続しているサーバーによって tool 名と引数が違う。利用中の CLI で提供される Figma tool の schema を確認してから使い、tool 名を推測しない。例えば `get_figma_data` と `download_figma_images` だけを提供するサーバーでは、スクリーンショットやデザインシステム検索の tool はない。
 
-```
-mcp__figma__get_figma_data       # 基本情報 (fileKey 必須)
-mcp__figma__get_design_context   # デザインコンテキスト (実装用)
-mcp__figma__get_metadata         # メタデータ (軽量)
-```
-
-### 2. 視覚確認・画像取得
-```
-mcp__figma__get_screenshot       # 素早く全体把握
-mcp__figma__download_figma_images # アイコン・画像アセット取得
-```
-
-### 3. デザインシステム連携
-```
-mcp__figma__search_design_system    # 既存コンポーネント検索
-mcp__figma__get_context_for_code_connect  # code connect 設定取得
-mcp__figma__create_design_system_rules    # デザイン→コードルール生成
-```
+### 2. Figma URL から対象 node を取得する
+Figma URL `https://www.figma.com/design/<fileKey>/...?node-id=<nodeId>` から fileKey と nodeId を取り出し、対象 node のレイアウト・色・テキストを取得する。アイコン・画像アセットは画像取得用の tool でダウンロードする。
 
 ## 実装パターン
 
 ### パターン1: 新規コンポーネント実装
 ```
-1. get_screenshot でレイアウト全体把握
-2. get_design_context で色・フォント・スペーシング取得
-3. search_design_system で類似既存コンポーネント探す
-4. 既存コンポーネントがあれば → 差分のみ実装
+1. 対象 node を nodeId 指定で取得し、レイアウト・色・フォント・スペーシングを把握する
+2. コードベースで類似の既存コンポーネントを探す
+3. 既存コンポーネントがあれば → 差分のみ実装
    なければ → Chakra UI の primitive (Box/Stack/Flex) で組む
-5. download_figma_images でアイコン・画像のみ取得
+4. アイコン・画像だけを画像取得用の tool でダウンロードする
 ```
 
 ### パターン2: Figma→Chakra UI token 変換
 
 | Figma | Chakra UI v3 |
 |---|---|
-| `fill: #FFFFFF` | `bg="white"` or theme token `bg="bg.default"` |
+| `fill: #FFFFFF` | `bg="white"` or semantic token `bg="bg"` |
 | `fontSize: 16px` | `fontSize="md"` |
-| `lineHeight: 24px` | `lineHeight="tall"` or `lineHeight="1.5"` |
+| `lineHeight: 24px` (16px 本文) | `lineHeight="moderate"` (1.5) |
 | `padding: 16px 24px` | `py={4} px={6}` (4px基準) |
 | `gap: 8px` | `gap={2}` |
-| `borderRadius: 8px` | `borderRadius="md"` |
+| `borderRadius: 8px` | `borderRadius="lg"` |
 | `boxShadow: 0 2px 4px rgba(...)` | `boxShadow="sm"` |
 
 ### パターン3: レスポンシブ判断
@@ -70,13 +53,13 @@ URL: `https://www.figma.com/design/ABC123XYZ/ProjectName?node-id=12-345`
 - fileKey = `ABC123XYZ`
 - nodeId = `12:345` (`-` を `:` に置換が必要な場合あり)
 
-### ⚠️ get_figma_data のレスポンス肥大化
+### ⚠️ レスポンス肥大化
 大きなページを丸ごと取得するとトークン消費が激しい。
 - 特定の node-id を指定して部分取得する
-- `get_metadata` で構造把握 → 必要なnodeだけ深掘り
+- 親 frame を浅く取得して構造を把握し、必要な子 node だけを nodeId 指定で取り直す
 
 ### ⚠️ アイコンは SVG 化して import
-`download_figma_images` で取得したアイコンは:
+ダウンロードしたアイコンは:
 - SVG なら `react-icons` 等と同様に ReactComponent として import
 - PNG/JPG は `/public/` へ配置 → `next/image` の `<Image>` で表示
 
@@ -84,7 +67,7 @@ URL: `https://www.figma.com/design/ABC123XYZ/ProjectName?node-id=12-345`
 Figma で token 外の色 (e.g. `#F3F4F5`) が使われていたら、デザイナーに確認するかまたは既存tokenで近似する。勝手にhex値をハードコードしない。
 
 ### ⚠️ Figma アクセス権
-プライベートファイルへのアクセスは `mcp__figma__whoami` で認証状態確認。未認証なら Figma Desktop App を起動してログインを促す。
+取得が認証エラーになったら、Figma MCP の認証設定 (アクセストークンやログイン) の更新をユーザーへ依頼する。
 
 ## 他スキルとの連携
 
