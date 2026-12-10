@@ -1,33 +1,26 @@
 # AI エージェント設定テンプレート
 
-新規プロジェクト用の AGENTS.md / CLAUDE.md テンプレート。
+新規プロジェクト用の AGENTS.md テンプレート。
 約 9 ヶ月分の会話ログ (Claude Code 8,587 + Codex 1,172 プロンプト、Codex 2,201 セッション) と
 既存約 30 リポジトリの設定ファイルの分析結果 (2026-07-05) をもとに作成。
 
 ## 構成と設計判断
 
-| ファイル | 役割 |
-|---|---|
-| AGENTS.md | Codex が読むプロジェクト共通指示 (フル内容) |
-| CLAUDE.md | Claude Code が読むプロジェクト共通指示 (フル内容) |
-
-- 2 ファイルは**意図的な対称配置**。冗長になるが、各ツールがネイティブに読むファイルを
-  それぞれ完全な形で用意する。ラッパー・@import・symlink は使わない
-- テンプレートの本文は 2 ファイルで完全に同一。プロジェクトで運用する中で、ツール固有の行
-  (サブエージェント指定など) だけが意図した差分になる
-- ドリフト対策: 両ファイル冒頭の「対称管理」ルール + グローバル設定の
-  「片方を更新したらもう片方も更新する」ルール + レビュー時に `diff CLAUDE.md AGENTS.md` で乖離確認
+- AGENTS.md の 1 ファイルを Codex と Claude Code の共通指示とする。Claude Code は v2.1.277 以降 AGENTS.md を直接読む
+- 同じ内容の CLAUDE.md を併置しない。作業ディレクトリかその上位に CLAUDE.md または CLAUDE.local.md があると、Claude Code は既定で AGENTS.md を読まなくなり、2 ファイルの内容がずれる原因にもなる
+- Claude Code 固有の指示が必要な場合だけ CLAUDE.md を作り、先頭に `@AGENTS.md` を書いて共通部分を取り込む。シンボリックリンクは Claude Code の Edit / Write が書き込めないため使わない
+- 2026-07 の初版は、Claude Code が AGENTS.md を読まなかったため AGENTS.md と CLAUDE.md を同一内容で対称管理していた。Claude Code の AGENTS.md 対応を受けて 2026-12 に 1 ファイルへ統一した
 
 ## 使い方
 
 ```bash
-cp ~/Desktop/Agents/templates/AGENTS.md ~/Desktop/Agents/templates/CLAUDE.md <プロジェクトルート>/
+cp ~/Desktop/Agents/templates/AGENTS.md <プロジェクトルート>/
 ```
 
-1. 片方の {{ }} を埋め、該当しないセクションを削除する
-2. もう片方へ同じ内容を反映し、ツール固有の行だけ調整する
-3. 記入基準はファイル冒頭のコメント参照 (200 行以内 / 「消したらエージェントがミスするか?」テスト)
-4. 記入が終わったら説明コメントを削除する
+1. {{ }} を埋め、該当しないセクションを削除する
+2. 記入基準はファイル冒頭のコメント参照 (200 行以内 / 「消したらエージェントがミスするか?」テスト)
+3. 記入が終わったら説明コメントを削除する
+4. Claude Code で `/memory` を開き、AGENTS.md が読み込まれていることを確認する
 
 ## 書いてはいけないもの
 
@@ -44,6 +37,6 @@ cp ~/Desktop/Agents/templates/AGENTS.md ~/Desktop/Agents/templates/CLAUDE.md <�
 
 - 旧世代ファイル (企画書型・300 行超) をこの構成へ移行する際は、ロードマップ/ビジネスモデルは
   docs/ へ、条件付きの長い手順は skill へ逃がす
+- AGENTS.md と CLAUDE.md を同一内容で持つ既存プロジェクトは、CLAUDE.md を削除するか、Claude Code 固有の行と `@AGENTS.md` だけを残して AGENTS.md へ寄せる
 - このテンプレートを更新しても、各プロジェクトへコピー済みのファイルには反映されない
-- テンプレート自体を変更するときも AGENTS.md と CLAUDE.md の両方を同時に更新する
 - テンプレートの正本はこのリポジトリ (Agents) で管理する。ローカル同期 (`sync-from-local.sh` / `apply-to-local.sh`) の対象外

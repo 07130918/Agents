@@ -89,7 +89,7 @@ Git worktreeを使って作業場所とbranchを安全に分離し、状態確�
 
 1. PRが指定されていれば `gh pr view <PR> --json state,mergedAt,headRefName,baseRefName` でmergeを確認する。
 2. PRがない場合は `git merge-base --is-ancestor <branch> origin/<base>` でmerge済みか確認する。
-3. primary worktreeで `git pull --ff-only origin <base>` を使い、base branchをfast-forward更新する。
+3. local `<base>`をfast-forward更新する。`<base>`をcheckoutしているworktreeがあればそこで `git pull --ff-only origin <base>`、どのworktreeもcheckoutしていなければ `git fetch origin <base>:<base>` を使う。fast-forwardできなければ停止して報告する。
 4. 対象worktreeの `git status --short --branch` がcleanであることを確認する。dirtyなら削除しない。
 5. `git worktree remove <exact-path>` でworktreeを削除する。
 6. `git branch -d <branch>` でlocal branchを削除する。

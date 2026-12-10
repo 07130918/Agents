@@ -29,7 +29,7 @@ _Avoid_: Bill, payment request
 - 同じ概念に複数の言葉がある場合はcanonical termを1つ選び、残りを `_Avoid_` に書く。
 - 定義は1から2文に収め、何をするかではなく何であるかを書く。
 - そのcontext固有のdomain概念だけを含める。timeout、error type、utility patternなどの一般的なprogramming概念は入れない。
-- DB column、API route、UI component、内部helperなどの実装詳細を入れない。
+- DB column、API route、UI component、内部helperなどの実装詳細を入れない。ただしdomain expertが日常的に使う語は、実装由来でも除外しない。
 - 解決前の候補語、議論の履歴、会話例、spec、受入条件を入れない。
 - 自然なclusterができた時だけ `## Language` 配下をsubheadingで分ける。
 

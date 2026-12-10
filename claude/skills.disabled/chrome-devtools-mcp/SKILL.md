@@ -1,6 +1,6 @@
 ---
 name: chrome-devtools-mcp
-description: Chrome DevTools MCPを使ったUI動作確認・ブラウザデバッグ・E2E相当の検証ワークフロー。UIを変更した後の動作確認、フォーム入力テスト、ネットワークリクエスト確認、コンソールエラー検査、スクリーンショット取得のパターン。フロントエンド変更後の検証時やブラウザ操作が必要なときに参照する。
+description: 普段使うBraveでのUI動作確認・ブラウザデバッグ・E2E相当の検証ワークフロー。通常の操作はBrave拡張で行い、拡張でできない診断だけChrome DevTools MCPを使う。UIを変更した後の動作確認、フォーム入力テスト、ネットワークリクエスト確認、コンソールエラー検査、スクリーンショット取得のパターン。フロントエンド変更後の検証時やブラウザ操作が必要なときに参照する。
 allowed-tools: mcp__chrome-devtools__*, Bash(npm run *), Bash(pnpm run *), Read
 ---
 

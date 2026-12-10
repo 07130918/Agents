@@ -29,11 +29,11 @@ Sources:
 
 ```bash
 find . -path '*/.agents/skills/*/SKILL.md' -o -path '*/.claude/skills/*/SKILL.md'
-find ~/.agents/skills ~/.claude/skills -maxdepth 2 -name SKILL.md
+find ~/.agents/skills ~/.claude/skills ~/.claude/skills.disabled -maxdepth 2 -name SKILL.md
 find ~/.agents/references -maxdepth 1 -name '*.md'
 ```
 
-2. 同名または近い目的の skill がある場合は新規作成ではなく更新を優先する。
+2. 同名または近い目的の skill がある場合は新規作成ではなく更新を優先する。Claude Code へ反映する skill が `~/.claude/skills.disabled/<skill-name>/` に退避されている場合は、新規作成せず `~/.claude/skills/` へ移す (両方にあると Agents repo の `scripts/validate.sh` が失敗する)。
 3. 新規作成時は、ユーザーがClaude Codeへの反映可否をすでに指定していなければ「Claude Codeにも反映しますか」と必ず確認する。この確認は省略しない。
 4. その他の仕様が不足していても、次のデフォルトで進められるなら質問せず実装する。
 
@@ -128,7 +128,7 @@ Codex 側 template:
 name: <skill-name>
 description: <description>
 argument-hint: <必要な場合だけ>
-allowed-tools: Read Write Edit Glob Grep Bash(find *) Bash(wc *) Bash(mkdir *)
+allowed-tools: <必要な場合だけ>
 ---
 
 # <skill-name>
@@ -145,7 +145,7 @@ Claude Codeへの反映を希望された場合だけ、次のtemplateでwrapper
 name: <skill-name>
 description: <description>
 argument-hint: <必要な場合だけ>
-allowed-tools: Read Write Edit Glob Grep Bash(find *) Bash(wc *) Bash(mkdir *)
+allowed-tools: <必要な場合だけ>
 ---
 
 # <skill-name>
@@ -155,7 +155,7 @@ allowed-tools: Read Write Edit Glob Grep Bash(find *) Bash(wc *) Bash(mkdir *)
 この skill が発火したら、作業前に必ず上記の参照ファイルを読み、実行中の CLI に対応する手順・チェックリスト・注意事項に従ってください。
 ```
 
-副作用が大きく、ユーザーの明示呼び出しだけにしたい workflow では Claude Code 側に `disable-model-invocation: true` を追加する。Codex app 用に implicit invocation を止めたい場合は `agents/openai.yaml` の `policy.allow_implicit_invocation: false` を検討する。
+ユーザーの明示呼び出しだけにしたい workflow では、Claude Code 側に `disable-model-invocation: true` を追加し、Codex 側には `agents/openai.yaml` の `policy.allow_implicit_invocation: false` を置く。自然文から発火させたい workflow には付けない。
 
 ### 4. reference を作る
 
@@ -263,5 +263,5 @@ README を少し整えてください。
 
 - `empirical-prompt-tuning`: 作成した skill を独立評価で改善するとき。
 - `skill-trigger-regression`: 新規作成または更新した skill の発火漏れ・過剰発火・競合を検査するとき。
-- `audit-codex-config` / `audit-claude-config`: 既存設定や肥大化した skill を整理するとき。
+- `audit-codex-config` / `audit-claude-config` (本体は `~/.agents/references/audit-ai-cli-config.md`): 既存設定や肥大化した skill を整理するとき。
 - `discover-skills`: セッション履歴から新規 skill 候補を発見するとき。

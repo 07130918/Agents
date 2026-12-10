@@ -37,12 +37,10 @@ import {
   DialogBody,
   DialogFooter,
   DialogCloseTrigger,
-  DialogBackdrop,
 } from '@/components/ui/dialog'
 
-// ✅ v3 正しい実装
+// ✅ v3 正しい実装 (CLI snippet の DialogContent は既定で backdrop を描画するため、DialogBackdrop を重ねない)
 <DialogRoot open={isOpen} onOpenChange={(e) => setIsOpen(e.open)}>
-  <DialogBackdrop />
   <DialogContent>
     <DialogHeader>タイトル</DialogHeader>
     <DialogBody>コンテンツ</DialogBody>
@@ -128,15 +126,24 @@ import {
 ## Select
 
 ```tsx
+import { createListCollection } from '@chakra-ui/react'
 import { SelectRoot, SelectTrigger, SelectContent, SelectItem, SelectValueText } from '@/components/ui/select'
 
-// ✅ v3 の Select
-<SelectRoot value={[value]} onValueChange={(e) => setValue(e.value[0])}>
+const options = createListCollection({
+  items: [{ value: 'option1', label: 'オプション1' }],
+})
+
+// ✅ v3 の Select (collection は必須)
+<SelectRoot collection={options} value={[value]} onValueChange={(e) => setValue(e.value[0])}>
   <SelectTrigger>
     <SelectValueText placeholder="選択してください" />
   </SelectTrigger>
   <SelectContent>
-    <SelectItem item={{ value: 'option1', label: 'オプション1' }}>オプション1</SelectItem>
+    {options.items.map((item) => (
+      <SelectItem key={item.value} item={item}>
+        {item.label}
+      </SelectItem>
+    ))}
   </SelectContent>
 </SelectRoot>
 ```

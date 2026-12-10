@@ -223,7 +223,7 @@ function computeState(scenarioIndex, stepIndex) {
 まず自己完結性を検証する。
 
 ```bash
-uv run ~/.agents/skills/visualize-architecture-flow/scripts/validate_standalone_html.py <output.html>
+uv run --no-project ~/.agents/skills/visualize-architecture-flow/scripts/validate_standalone_html.py <output.html>
 ```
 
 次に実ブラウザで確認する。ブラウザ操作skillが利用可能なら、その手順に従う。

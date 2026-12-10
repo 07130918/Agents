@@ -35,11 +35,11 @@
 git status --short --branch
 git symbolic-ref refs/remotes/origin/HEAD
 git fetch origin
-git rev-parse origin/main
-rg --files | rg '(^package.json$|^Makefile$|^vitest.config|^next.config|^Dockerfile$|^cloud-build/)'
+git rev-parse origin/HEAD
+rg --files | rg '(^package.json$|^Makefile$|^(jest|vitest)\.config|^next.config|^Dockerfile$|^cloud-?build/)'
 ```
 
-`main` が既定でない場合は、`origin/HEAD` が指すブランチを基準にする。ローカル `main` へ切り替える必要はない。可能なら `origin/main` などのリモート参照に対して調査する。
+基準は `origin/HEAD` が指すブランチとし、解決できなければ `develop`、`main` の順で選ぶ (global指示のGit契約)。ローカルのbaseへ切り替える必要はなく、`origin/<base>` などのリモート参照に対して調査する。
 
 ### 2. ドキュメントを棚卸しする
 
@@ -58,10 +58,10 @@ rg --files | rg '(^package.json$|^Makefile$|^vitest.config|^next.config|^Dockerf
 見るべき claim:
 
 - 実行コマンド: `make setup`, `make up`, `make ci`, `npm run ...`
-- ページルート: `/search`, `/learning-style-assessment`, `/universities` など
+- ページルート: docsに列挙された画面URL
 - APIルート: `/api/v1/...`, `/api/v2/...`
 - 環境変数: `NEXT_PUBLIC_*`, サーバ専用 env, Cloud Build substitutions
-- バージョン: Next.js, React, Prisma, Chakra UI, Vitest, Node
+- バージョン: framework、主要library、test runner、runtime (Node 等)
 - アーキテクチャ規約: import rule, directory rule, Server Component方針, auth helper
 - テスト方針: unit/integration対象、coverage include/exclude、CIで走る範囲
 
@@ -78,17 +78,17 @@ rg -n "make |npm run|pnpm|yarn|/api/|NEXT_PUBLIC_|process\\.env|Cloud Build|Next
 - コマンド: `package.json` scripts、`Makefile`
 - ページルート: `src/app/**/page.tsx`
 - APIルート: `src/app/api/**/route.ts`
-- 環境変数: `src/lib/env.ts`, `src/lib/envs.ts`, `process.env`, `getEnvs`, `env`
+- 環境変数: env検証module (例: `src/lib/env.ts`)、`process.env` の参照箇所
 - デプロイ設定: `cloud-build`, `Dockerfile`, `.env.example`
-- テスト設定: `vitest.config.*`, test scripts, coverage include/exclude
+- テスト設定: test runner設定 (`jest.config.*`、`vitest.config.*` 等)、test scripts、coverage include/exclude
 - 重要ロジック: `src/lib/**`, `src/features/**/utils`, `src/features/**/queries`, `src/features/**/serverFetch`
 
 検索例:
 
 ```bash
 rg --files src/app | rg '/(page|route)\\.(ts|tsx)$'
-rg -n "process\\.env|NEXT_PUBLIC_|getEnvs\\(|env\\." src Dockerfile cloud-build .env.example
-rg -n "coverage|include|exclude|COVERAGE_TARGET|test:coverage|test:lib|test:features" package.json vitest.config.* Makefile
+rg -n "process\\.env|NEXT_PUBLIC_|env\\." src Dockerfile cloud-build .env.example
+rg -n "coverage|include|exclude|COVERAGE_TARGET|test:coverage" package.json Makefile jest.config.* vitest.config.*
 rg --files src/features src/lib | rg '(utils|queries|serverFetch|transform|schema|domain)'
 ```
 
@@ -132,16 +132,7 @@ rg --files src/features src/lib | rg '(utils|queries|serverFetch|transform|schem
 - error path、fallback、schema validation failure、外部API failureがテストされているか。
 - hookやcomponentのテストが内部mockに寄りすぎて、public behaviorを見ていない箇所がないか。
 
-必要に応じて実行する。
-
-```bash
-npm run test:coverage
-npm run test:lib
-npm run test:features
-make ci
-```
-
-重い場合は、まず `vitest.config.*` と既存coverage出力を確認し、実行コストと目的をユーザーに短く説明する。
+必要に応じて、`package.json` scriptsや`Makefile`が定義するtest・coverage commandを、global指示とプロジェクトの実行規約 (優先度、worker数) に従って実行する。重い場合は、まずtest runner設定と既存coverage出力を確認し、実行コストと目的をユーザーに短く説明する。
 
 ### 6. 報告フォーマット
 
@@ -152,7 +143,7 @@ make ci
 {全体判定。重大な乖離の有無、テスト十分性の要約}
 
 **監査基準**
-- 対象: origin/main の {commit}
+- 対象: origin/<base> の {commit}
 - 確認範囲: docs, README, AGENTS, package scripts, src/app, env, vitest config
 - 実行コマンド: {実行したもの}
 
@@ -197,7 +188,6 @@ make ci
 2. coverage include の拡張
 3. feature logic の不足テスト追加
 4. lib utilities の不足テスト追加
-5. jsdom未実装APIログの抑制
 
 ## 注意
 
