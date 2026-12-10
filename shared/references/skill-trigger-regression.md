@@ -12,7 +12,7 @@ Codex と Claude Code の両方で使う、skill の発火品質を回帰テス�
 対象外:
 
 - 実装コードのユニットテスト作成。
-- skill 本体の品質改善全般。description 以外の大幅な再設計は `create-skill` または `audit-codex-config` に委譲する。
+- skill 本体の品質改善全般。description 以外の大幅な再設計は `create-skill` または `audit-codex-config` (本体は `~/.agents/references/audit-ai-cli-config.md`) に委譲する。
 - セッション履歴から新規 skill を探す作業。これは `discover-skills` に委譲する。
 
 ## 入力
@@ -67,7 +67,7 @@ find ~/.agents/references -maxdepth 1 -name '*.md'
 読むファイル:
 
 - target の Codex wrapper。
-- target の Claude Code wrapper。
+- target の Claude Code wrapper (`~/.claude/skills/` に反映している場合だけ)。
 - target の reference。
 - target の `関連 skill` に出てくる skill。
 - 名前、description、使う場面が近い skill。
@@ -109,7 +109,7 @@ known_conflicts:
 
 ### 5. 競合 skill を評価する
 
-各 case について、対象 skill と比較対象 skill の description だけを読んだ時に、どれが最も選ばれそうかを判断する。
+各 case について、対象 skill と比較対象 skill の description だけを読んだ時に、どれが最も選ばれそうかを推定する。この判定は書き手自身の推定のため、重要な判定や競合が残る case は新規 session か subagent で実際に発火を確かめる。
 
 競合しやすいパターン:
 
@@ -160,11 +160,17 @@ skill-trigger-regression:
 
 ```bash
 test -f <codex-skill>/SKILL.md
-test -f <claude-skill>/SKILL.md
 test -f <reference>
-wc -l <codex-skill>/SKILL.md <claude-skill>/SKILL.md <reference>
+wc -l <codex-skill>/SKILL.md <reference>
 rg -n 'name:|description:|発火すべき|発火すべきでない|対象外|関連 skill' <changed-files>
 rg -n -P '\x{ff08}|\x{ff09}' <changed-files>
+```
+
+Claude Code へ反映している場合は、同じ検証へ次を追加する。
+
+```bash
+test -f <claude-skill>/SKILL.md
+wc -l <claude-skill>/SKILL.md
 ```
 
 合格条件:

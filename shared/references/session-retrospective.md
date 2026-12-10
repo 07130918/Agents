@@ -12,7 +12,7 @@ Codex と Claude Code の両方で使う、セッション終了時の振り返�
 対象外:
 
 - 過去 30 日のセッション横断分析。これは `discover-skills` に委譲する。
-- 既存設定の大規模監査。これは `audit-codex-config` または `audit-claude-config` に委譲する。
+- 既存設定の大規模監査。これは `audit-codex-config` または `audit-claude-config` (本体は `~/.agents/references/audit-ai-cli-config.md`) に委譲する。
 - 新規 skill の設計と作成そのもの。これは `create-skill` に委譲する。
 
 ## 入力
