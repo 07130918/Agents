@@ -16,7 +16,7 @@ CodexとClaude Codeが共通して使う、言語・プロジェクト非依存�
 - 観点リストを指定した多角review。`domain-lens-review`を使う
 - security監査。`security-audit`またはsecurity専門reviewerを使う
 - 実装とdocumentationの同期。`sync-docs-code`を使う
-- correctness、認証・認可、domain要件を含む総合的なmerge判定。project固有reviewerまたは`pr-risk-reviewer`を使う
+- correctness、認証・認可、domain要件を含む総合的なmerge判定。project固有reviewer、またはCodexでは`pr-risk-reviewer`、Claude Codeでは`/code-review`を使う
 
 ## 評価する普遍原則
 

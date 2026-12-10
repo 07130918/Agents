@@ -69,5 +69,5 @@
 
 ## 関連
 
-- レビュー: `pr-risk-reviewer` agent / `principle-of-programming-reviewer` skill
+- レビュー: `pr-risk-reviewer` agent (Codex) または `/code-review` (Claude Code) / `principle-of-programming-reviewer` skill
 - PR 作成: `create-pr` skill

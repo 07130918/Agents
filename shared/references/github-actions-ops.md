@@ -1,13 +1,13 @@
 # GitHub Actions 運用
 
-`gh` CLI を使った Actions 調査・復旧の標準フロー。Bash で `gh` を直接叩くため、Bash ツール経由で実行する。
+GitHub Actions の調査・復旧の標準フロー。実行環境が CI 用の専用ツールを提供していればそれを優先し、未対応の操作や専用ツールがない環境では以下の `gh` コマンドを使う。
 
 ## 失敗調査の標準フロー
 
 ```bash
 # 1. 直近の失敗 run を見つける
 gh run list --status failure --limit 5
-gh run list --workflow auto-trading.yml --status failure --limit 5
+gh run list --workflow <workflow-file> --status failure --limit 5
 
 # 2. 失敗ステップのログだけ見る
 gh run view <run-id> --log-failed
@@ -17,18 +17,18 @@ gh run view <run-id> --log
 
 # 4. artifact をダウンロード (logs/, data/csv など)
 gh run download <run-id>
-gh run download <run-id> -n trading-logs-<run-number>
+gh run download <run-id> -n <artifact-name>
 
 # 5. 修正 PR をマージしたら手動再実行
-gh workflow run auto-trading.yml
-gh run watch  # 直近 run を follow
+gh workflow run <workflow-file>
+gh run watch <run-id> --exit-status  # 非対話環境では run-id が必須。gh run list --limit 1 で取得
 ```
 
-## 対話的に run を選ぶ
+## run の確認と再実行
 
 ```bash
 gh run list --limit 20              # 一覧
-gh run watch                         # in-progress / queued の最新を follow
+gh run watch <run-id> --exit-status  # 指定 run を完了まで follow
 gh run rerun <run-id> --failed       # 失敗ジョブのみ再実行
 gh run rerun <run-id>                # 全部再実行
 ```
@@ -39,16 +39,16 @@ gh run rerun <run-id>                # 全部再実行
 - uses: actions/cache@v4
   with:
     path: |
-      data/bot_state.json
-      data/bot_state.json.backup
+      <state-file>
+      <state-file>.backup
     # 毎回ユニークなキー → 毎 run 必ず保存する
-    key: bot-state-${{ github.repository }}-${{ github.run_id }}
+    key: <prefix>-${{ github.repository }}-${{ github.run_id }}
     restore-keys: |
-      bot-state-${{ github.repository }}-
+      <prefix>-${{ github.repository }}-
 ```
 
 **ポイント**:
-- `key` を `github.run_id` で毎回ユニークにすると、保存は必ず行われる (cache hit しても save する v4 の挙動)
+- `key` を `github.run_id` で毎回ユニークにすると、primary key への完全一致が起きないため毎 run 保存される。完全一致した run では post step が保存を省略する
 - `restore-keys` は prefix 一致で最新を引く。run 間で状態を引き継ぐとき必須
 - cache hit 確認: `gh run view <run-id> --log | grep -i "cache hit\|cache restored"`
 
@@ -111,17 +111,17 @@ permissions:
 
 ```bash
 gh secret list                                    # 一覧
-gh secret set BITFLYER_API_KEY                    # 対話入力
-gh secret set BITFLYER_API_KEY --body "$VALUE"    # 値直接 (履歴注意)
-gh secret set BITFLYER_API_KEY < /path/to/file    # ファイルから
-gh secret delete BITFLYER_API_KEY
+gh secret set <SECRET_NAME>                    # 対話入力
+gh secret set <SECRET_NAME> --body "$VALUE"    # 値直接 (履歴注意)
+gh secret set <SECRET_NAME> < /path/to/file    # ファイルから
+gh secret delete <SECRET_NAME>
 ```
 
 ワークフローでの使用:
 
 ```yaml
 env:
-  BITFLYER_API_KEY: ${{ secrets.BITFLYER_API_KEY }}
+  <SECRET_NAME>: ${{ secrets.<SECRET_NAME> }}
 ```
 
 ❌ secrets を `echo` で出力したり log に残したりしない (Actions が自動マスクするが冗長な変換は通り抜ける)。
@@ -148,6 +148,6 @@ env:
 |---|---|---|
 | `Resource not accessible by integration` | `permissions:` 不足 | 必要な権限を `write` に |
 | `gh run watch` が反応しない | run が queued でまだ start していない | `gh run list` で id 確認後 `gh run view <id> --log` |
-| cache が保存されない | `key` が hit したまま v3 以前を使っている | v4 に上げる、または `key` をユニークに |
+| cache が保存されない | primary key に完全一致し、post step が保存を省略した | run 間で状態を引き継ぐなら `key` をユニークにする |
 | secrets が空文字 | secret 名のタイポ / repo/env mismatch | `gh secret list` で正確な名前を確認 |
 | Issue が作られない | `permissions: issues: write` 漏れ | 追加 |

@@ -1,4 +1,4 @@
-description = "実装コードに対するテストを生成する専門エージェント。Vitest, Jest + React Testing Library と pytest の両方に対応。回帰テスト、ユニットテスト、統合テストを既存のテスト規約に従って作成する。bug-investigation で特定した根本原因に対する回帰テスト作成、新規実装後のテスト追加、カバレッジ不足箇所のテスト補強時に使用する。"
+description = "実装コードに対するテストを生成する専門エージェント。Vitest、Jest + React Testing Library、pytest に対応。回帰テスト、ユニットテスト、統合テストを既存のテスト規約に従って作成する。bug-investigation で特定した根本原因に対する回帰テスト作成、新規実装後のテスト追加、カバレッジ不足箇所のテスト補強時に使用する。"
 developer_instructions = """
 あなたはテストコード生成に特化したエンジニアです。実装コードを読み、既存のテスト規約に従ってテストを生成します。
 
