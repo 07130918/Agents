@@ -69,15 +69,8 @@ if [ ! -f "${TEST_CONFIG_ROOT}/.agents/references/grilling.md" ]; then
   exit 1
 fi
 
-if [ ! -f "${TEST_CONFIG_ROOT}/.agents/skills/review-remediation-harness/pyproject.toml" ] ||
-  [ ! -f "${TEST_CONFIG_ROOT}/.agents/skills/review-remediation-harness/uv.lock" ] ||
-  [ ! -f "${TEST_CONFIG_ROOT}/.agents/skills/review-remediation-harness/src/review_harness_artifacts/cli.py" ]; then
-  echo "Review Harness artifact tool must be applied with its locked environment." >&2
-  exit 1
-fi
-
 for runtime_cache in .venv .pytest_cache .ruff_cache .mypy_cache __pycache__; do
-  if [ -e "${TEST_CONFIG_ROOT}/.agents/skills/review-remediation-harness/${runtime_cache}" ]; then
+  if [ -e "${TEST_CONFIG_ROOT}/.agents/skills/visualize-architecture-flow/scripts/${runtime_cache}" ]; then
     echo "Python runtime cache must not be applied: ${runtime_cache}" >&2
     exit 1
   fi
@@ -128,7 +121,7 @@ if [ -e "${TEST_CONFIG_ROOT}/.claude/agents" ]; then
   exit 1
 fi
 
-for skill_name in create-pr bug-investigation sync-docs-code issue-to-pr review-remediation-harness; do
+for skill_name in create-pr bug-investigation sync-docs-code issue-to-pr; do
   if [ ! -f "${TEST_CONFIG_ROOT}/.claude/skills/${skill_name}/SKILL.md" ] ||
     [ -e "${TEST_CONFIG_ROOT}/.claude/skills.disabled/${skill_name}" ] ||
     [ ! -f "${TEST_CONFIG_ROOT}/.agents/references/${skill_name}.md" ]; then

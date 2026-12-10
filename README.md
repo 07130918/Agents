@@ -71,13 +71,7 @@ Claude Code で `/handoff-prompt` を実行すると、会話の文脈と作業�
 
 ## 新規プロジェクトのセットアップ
 
-新しいプロジェクトを始めるときは、`templates/` の AGENTS.md をコピーして使うことを推奨します。Review-remediation Harnessはpersonal/global skillとして管理し、projectへcontract全文をコピーしません。
-
-Harnessはrepository instruction、CI、manifest、Issueなど、projectが既に持つ正本から必要な情報を解決します。専用project profileは作らず、仕様や権限の判断が必要な場合はユーザーへ確認します。
-
-初めて仕組みを確認する場合は、[レビュー・修正ハーネスの全体像](docs/design/review-remediation-harness/README.md)から読み始めてください。契約3.0.0では進行を軽量化し、初回実装・文書同期・提出を既存workflowへ委譲します。
-
-新規作業は[Markdownの確認記録](shared/references/review-harness-records.md)を使い、既定で`~/.agents/state/review-harness-work/`へ保存します。旧JSON台帳は新規利用を終了し、切替時に`~/.agents/state/archives/review-harness/2026-09-28/`へ移します。旧toolはread-onlyな`validate`だけを残します。[旧記録の探索・移行・検証の限界](shared/references/review-harness-archive.md)を参照してください。`~/.agents/state/`配下はGit管理と設定同期の対象外です。
+新しいプロジェクトを始めるときは、`templates/` の AGENTS.md をコピーして使うことを推奨します。
 
 ```bash
 cp templates/AGENTS.md <プロジェクトルート>/
@@ -98,7 +92,7 @@ cp templates/AGENTS.md <プロジェクトルート>/
 - archived sessions
 - shell snapshots
 - Serena の project memory (`.serena/`)
-- Review-remediation Harnessのruntime state (`~/.agents/state/`)
+- `~/.agents/state/` 配下のruntime state
 - `tp-management-nippo-insight` を含む `tp-*` の skill / agent / reference
 
 `tp-*` は会社に関する情報を含み得るローカル専用設定です。今後 `tp-` から始まる skill や agent が増えても、この GitHub リポジトリには含めません。
