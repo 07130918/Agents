@@ -17,7 +17,7 @@ Codex から Claude Code CLI を介して、現在の作業ブランチの差分
 ## 入力
 
 - 任意の base branch 名。未指定なら global 指示の Git 契約 (明示値、`origin/HEAD`、`develop`、`main` の順) で存在確認し、最初に見つかったものを使う。
-- 現在の git worktree。未コミット差分も `git diff <base>...HEAD` には含まれないため、必要なら実行前にユーザーへ確認する。
+- 現在の git worktree。未コミット差分は `git diff <base>...HEAD` に含まれないため、未コミット差分がある場合はレビュー対象外であることを報告に明記する。
 
 ## 出力
 
