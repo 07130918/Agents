@@ -9,7 +9,7 @@ shared/references/   skill 本体の共通参照
 codex/               Codex 用グローバル設定と wrapper
 claude/              Claude Code 用グローバル設定と wrapper
 gemini/              Gemini (Antigravity) 用グローバル設定
-templates/           新規プロジェクト用の AGENTS.md / CLAUDE.md テンプレート
+templates/           新規プロジェクト用の AGENTS.md テンプレート
 scripts/             同期・検証スクリプト
 docs/                運用メモ
 ```
@@ -71,7 +71,7 @@ Claude Code で `/handoff-prompt` を実行すると、会話の文脈と作業�
 
 ## 新規プロジェクトのセットアップ
 
-新しいプロジェクトを始めるときは、`templates/` の AGENTS.md / CLAUDE.md をコピーして使うことを推奨します。Review-remediation Harnessはpersonal/global skillとして管理し、projectへcontract全文をコピーしません。
+新しいプロジェクトを始めるときは、`templates/` の AGENTS.md をコピーして使うことを推奨します。Review-remediation Harnessはpersonal/global skillとして管理し、projectへcontract全文をコピーしません。
 
 Harnessはrepository instruction、CI、manifest、Issueなど、projectが既に持つ正本から必要な情報を解決します。専用project profileは作らず、仕様や権限の判断が必要な場合はユーザーへ確認します。
 
@@ -80,10 +80,10 @@ Harnessはrepository instruction、CI、manifest、Issueなど、projectが既�
 新規作業は[Markdownの確認記録](shared/references/review-harness-records.md)を使い、既定で`~/.agents/state/review-harness-work/`へ保存します。旧JSON台帳は新規利用を終了し、切替時に`~/.agents/state/archives/review-harness/2026-09-28/`へ移します。旧toolはread-onlyな`validate`だけを残します。[旧記録の探索・移行・検証の限界](shared/references/review-harness-archive.md)を参照してください。`~/.agents/state/`配下はGit管理と設定同期の対象外です。
 
 ```bash
-cp templates/AGENTS.md templates/CLAUDE.md <プロジェクトルート>/
+cp templates/AGENTS.md <プロジェクトルート>/
 ```
 
-- 2 ファイルは意図的な対称配置です。冗長でも両方をフル内容で用意し、片方を変更したらもう片方にも同じ変更を反映します (ラッパー・@import・symlink は使わない)
+- AGENTS.md の 1 ファイルを Codex と Claude Code の共通指示にします。Claude Code は v2.1.277 以降 AGENTS.md を直接読みます。同じ内容の CLAUDE.md は置かず、Claude Code 固有の指示が必要な場合だけ CLAUDE.md の先頭に `@AGENTS.md` を書いて取り込みます
 - 記入基準と運用ルールは [templates/README.md](templates/README.md) を参照してください
 - `templates/` はローカル同期 (`sync-from-local.sh` / `apply-to-local.sh`) の対象外で、このリポジトリが正本です
 
