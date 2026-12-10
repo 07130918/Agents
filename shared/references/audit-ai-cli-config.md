@@ -81,7 +81,7 @@ Codex 公式ベストプラクティスに沿って、対象プロジェクト�
 | `name` | ≤64字、lowercase/numbers/hyphens のみ |
 | `description` | 必須。1,024字以下で `<` `>` を含めない (Codex skill-creator の validator)。トリガーキーワードを front-load |
 | progressive disclosure | 詳細参照は `reference.md` 等の supporting file に分離 |
-| `disable-model-invocation: true` | 副作用あるワークフロー (commit/deploy/PR作成/リソース変更) で必須 |
+| 明示呼び出し専用 | 明示呼び出しだけにしたい workflow は `agents/openai.yaml` の `policy.allow_implicit_invocation: false` を使う (Codex skill-creator の方式)。自然文から発火させたい workflow には付けない |
 | `allowed-tools` | 必要最小限のツールを明示 (例: `Bash(git *) Bash(gh *)`) |
 | `argument-hint` | `$ARGUMENTS` を使う場合に autocomplete ヒント |
 | 重複排除 | 他 skill との重複は「参照」化 (例: `uka-route-frontend skill 参照`) |
@@ -176,7 +176,7 @@ Edit/Write で並列編集。
 1. mkdir -p .agents/skills/<name>
 2. Write .agents/skills/<name>/SKILL.md
    - frontmatter に name, description を必須
-   - 副作用あれば disable-model-invocation: true
+   - 明示呼び出しだけにしたい場合は agents/openai.yaml に policy.allow_implicit_invocation: false
    - 必要な allowed-tools を設定
    - $ARGUMENTS 使用なら argument-hint
 3. rm .codex/commands/<name>.md (ユーザー最終確認)
@@ -327,7 +327,7 @@ Claude Code 公式ベストプラクティスに沿って、対象プロジェ�
 | `name` | ≤64字、lowercase/numbers/hyphens のみ |
 | `description` | 推奨。1,536字で切り詰められる→ トリガーキーワードを front-load |
 | progressive disclosure | 詳細参照は `reference.md` 等の supporting file に分離 |
-| `disable-model-invocation: true` | 副作用あるワークフロー (commit/deploy/PR作成/リソース変更) で必須 |
+| `disable-model-invocation: true` | 明示呼び出しだけにしたい workflow で使う。自然文から発火させたい workflow には付けない |
 | `allowed-tools` | 必要最小限のツールを明示 (例: `Bash(git *) Bash(gh *)`) |
 | `argument-hint` | `$ARGUMENTS` を使う場合に autocomplete ヒント |
 | 重複排除 | 他 skill との重複は「参照」化 (例: `uka-route-frontend skill 参照`) |
@@ -422,7 +422,7 @@ Edit/Write で並列編集。
 1. mkdir -p .claude/skills/<name>
 2. Write .claude/skills/<name>/SKILL.md
    - frontmatter に name, description を必須
-   - 副作用あれば disable-model-invocation: true
+   - 明示呼び出しだけにしたい場合は disable-model-invocation: true
    - 必要な allowed-tools を設定
    - $ARGUMENTS 使用なら argument-hint
 3. rm .claude/commands/<name>.md (ユーザー最終確認)

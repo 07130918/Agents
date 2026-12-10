@@ -155,7 +155,7 @@ allowed-tools: <必要な場合だけ>
 この skill が発火したら、作業前に必ず上記の参照ファイルを読み、実行中の CLI に対応する手順・チェックリスト・注意事項に従ってください。
 ```
 
-副作用が大きく、ユーザーの明示呼び出しだけにしたい workflow では Claude Code 側に `disable-model-invocation: true` を追加する。Codex app 用に implicit invocation を止めたい場合は `agents/openai.yaml` の `policy.allow_implicit_invocation: false` を検討する。
+ユーザーの明示呼び出しだけにしたい workflow では、Claude Code 側に `disable-model-invocation: true` を追加し、Codex 側には `agents/openai.yaml` の `policy.allow_implicit_invocation: false` を置く。自然文から発火させたい workflow には付けない。
 
 ### 4. reference を作る
 
