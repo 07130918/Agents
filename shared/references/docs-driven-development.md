@@ -1,6 +1,6 @@
 # 仕様駆動開発 (Docs-Driven Development)
 
-大型機能を多段 PR に分割するときの設計→実装→記録のフロー。Phase Y (1H レジーム判定型ハイブリッド戦略、PR-Y1〜Y8) で確立したパターン。
+大型機能を多段 PR に分割するときの設計→実装→記録のフロー。
 
 ## いつ使うか
 
@@ -16,11 +16,8 @@
 ```
 docs/
 ├── design/
-│   ├── phase-y-hybrid-strategy.md     # 設計仕様 (8 PR の基準)
-│   └── phase-z-<feature>.md            # 次の Phase
+│   └── <feature>.md                    # 設計仕様 (多段 PR の基準)
 ├── changelog/
-│   ├── 2026-04-26-fix-trading-state-bugs.md
-│   ├── 2026-04-26-walkforward-baseline-foundation.md
 │   └── YYYY-MM-DD-<change>.md
 └── research/
     └── deep-research-report.md         # エビデンス収集 (Web 調査結果など)
@@ -39,7 +36,7 @@ docs/
 ```markdown
 # <feature> 設計仕様
 
-## 1. 戦略概要
+## 1. 概要
 ### 背景 (現状の課題)
 ### 解決方針 (採用したアプローチ)
 ### 主要エビデンス (根拠となる数値・出典)
@@ -53,7 +50,7 @@ docs/
 ## 3. <コンポーネント2> 仕様
 ...
 
-## 4. ストップロス / 安全装置 (該当する場合)
+## 4. 安全装置・停止条件 (該当する場合)
 
 ## 5. 実装ロードマップ (N 段階 PR)
 
@@ -69,7 +66,7 @@ docs/
 ## 8. 設定パラメータ一覧 (新規追加分)
 ```
 
-設計レビューを `/popr` に通してから実装着手。
+設計docのPRを `principle-of-programming-reviewer` (`/popr`) で設計原則の観点からレビューし、指摘を解消してから実装に着手する。背景・検証基準・ロールバック条件の妥当性はpoprの対象外のため、ユーザーまたはプロジェクトのreviewerと合意する。
 
 ### Step 3: PR-X1 で「設計 doc + scaffold」をマージ
 
@@ -113,7 +110,7 @@ docs/
 
 ## 検証
 - 単体テスト: pass / pytest 結果
-- バックテスト: PF=X.X, Sortino=X.X (該当する場合)
+- ドメイン固有の評価: 指標と結果 (該当する場合)
 - 本番動作確認: run #XXX で確認
 
 ## 既知の制限
@@ -140,7 +137,7 @@ docs/
 ## 検証
 - [ ] 既存テスト全 pass
 - [ ] 新規テスト N 件追加
-- [ ] バックテスト結果 (該当する場合)
+- [ ] ドメイン固有の評価結果 (該当する場合)
 
 ## ロールバック
 このPRをrevertしても <既存機能> は動く。
@@ -161,4 +158,4 @@ docs/
 - PR 作成: `create-pr` skill
 - 実装と設計docのPR前同期: `sync-docs-code` skill
 - レビュー観点: `principle-of-programming-reviewer` skill
-- プロジェクト固有の Phase 進行 (例: bitcoin-trader Phase Y): プロジェクト内 skill
+- プロジェクト固有の Phase 進行: プロジェクト内 skill

@@ -1,12 +1,12 @@
 # PDF / 文書処理パターン (Python)
 
-PDF・画像からの抽出処理で繰り返し使うパターンと落とし穴をまとめる。プロジェクト固有設定は `CLAUDE.md` 優先。
+PDF・画像からの抽出処理で繰り返し使うパターンと落とし穴をまとめる。プロジェクト固有設定はリポジトリの `AGENTS.md` / `CLAUDE.md` を優先する。
 
 ## ツール選定マトリクス
 
 | やりたいこと | 推奨 | 補足 |
 |---|---|---|
-| プレーンテキスト抽出 (テキスト PDF) | `pypdf` / `PyMuPDF` (fitz) | fitz の方が高速・崩れが少ない |
+| プレーンテキスト抽出 (テキスト PDF) | `pypdf` / `PyMuPDF` | PyMuPDF の方が高速・崩れが少ない |
 | テーブル抽出 | `pdfplumber` | 罫線あり PDF に強い |
 | レイアウト保持・座標取得 | `PyMuPDF` (`page.get_text("dict")`) | ブロック・行・spans 単位で取れる |
 | スキャン PDF / 画像 OCR (OSS) | `pdf2image` + `pytesseract` | 日本語は `lang="jpn"` |
@@ -15,17 +15,18 @@ PDF・画像からの抽出処理で繰り返し使うパターンと落とし�
 | ページ分割・結合 | `pypdf` | シンプル操作のみ |
 
 ❌ `PyPDF2` は古い名前。新規は `pypdf` を使う
+❌ PyMuPDF の `import fitz` も旧名。新規は `import pymupdf` を使う
 
 ---
 
 ## まず最初にやる: テキスト PDF か スキャン PDF かの判定
 
 ```python
-import fitz  # PyMuPDF
+import pymupdf
 
 def is_text_pdf(path: str, sample_pages: int = 3) -> bool:
     """先頭数ページのテキスト量で判定。OCR が必要かを早期に決める"""
-    doc = fitz.open(path)
+    doc = pymupdf.open(path)
     total_chars = 0
     for i in range(min(sample_pages, len(doc))):
         total_chars += len(doc[i].get_text("text").strip())
@@ -40,18 +41,18 @@ def is_text_pdf(path: str, sample_pages: int = 3) -> bool:
 ## テキスト抽出 (PyMuPDF)
 
 ```python
-import fitz
+import pymupdf
 
 def extract_text(path: str) -> list[str]:
     """ページごとのテキストを返す"""
-    doc = fitz.open(path)
+    doc = pymupdf.open(path)
     pages = [page.get_text("text") for page in doc]
     doc.close()
     return pages
 
 def extract_with_layout(path: str) -> list[dict]:
     """ブロック・座標付きで抽出 (帳票で行列対応が必要なとき)"""
-    doc = fitz.open(path)
+    doc = pymupdf.open(path)
     result = []
     for page in doc:
         blocks = page.get_text("dict")["blocks"]
@@ -124,7 +125,7 @@ def preprocess_for_ocr(img: Image.Image) -> Image.Image:
 ## 商用 OCR (高精度が必要なとき)
 
 ```python
-# Google Vision (Document AI)
+# Google Cloud Vision API (帳票の構造抽出が必要なら別製品の Document AI を検討)
 from google.cloud import vision
 client = vision.ImageAnnotatorClient()
 with open(image_path, "rb") as f:
@@ -171,7 +172,10 @@ def split_by_chars(text: str, max_chars: int) -> list[str]:
         else:
             if current:
                 out.append(current)
-            current = para if len(para) <= max_chars else para[:max_chars]
+            while len(para) > max_chars:
+                out.append(para[:max_chars])
+                para = para[max_chars:]
+            current = para
     if current:
         out.append(current)
     return out
@@ -179,7 +183,7 @@ def split_by_chars(text: str, max_chars: int) -> list[str]:
 
 **重要**:
 - ✅ **ページ番号を必ず保持**。LLM の回答に「ページ X 参照」と書かせるため
-- ✅ チャンク間は **オーバーラップを 200-500 字** 持たせると境界またぎの文脈が壊れにくい
+- ✅ 境界またぎの文脈が必要なら、チャンク間に **200-500 字のオーバーラップ** を持たせる (上の `split_by_chars` はオーバーラップなしの最小例)
 - ❌ 改行・空白の正規化を後回しにすると、同じ内容でも token 数が膨れる
 
 ---

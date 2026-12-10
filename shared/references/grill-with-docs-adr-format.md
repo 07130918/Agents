@@ -1,6 +1,6 @@
 # ADR Format
 
-ADRは `docs/adr/` に置き、`0001-slug.md`、`0002-slug.md` のように連番で命名する。最初のADRが必要になった時だけdirectoryを遅延作成する。
+ADRは `docs/adr/` に置く。既存ADRの命名規則 (例: `YYYYMMDD-slug.md`) があればそれに従い、なければ `0001-slug.md`、`0002-slug.md` のように連番で命名する。最初のADRが必要になった時だけdirectoryを遅延作成する。
 
 参考: [Matt Pocock domain-modeling/ADR-FORMAT.md](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/ADR-FORMAT.md)
 
@@ -24,7 +24,7 @@ ADRは1段落でよい。価値はsectionを埋めることではなく、決定
 
 ## 採番
 
-対象contextの `docs/adr/` をscanし、最大の既存番号に1を足す。system-wide decisionはルートの `docs/adr/`、context-specific decisionは該当contextの `docs/adr/` に置く。
+連番の場合は、対象contextの `docs/adr/` をscanし、最大の既存番号に1を足す。system-wide decisionはルートの `docs/adr/`、context-specific decisionは該当contextの `docs/adr/` に置く。
 
 ## ADRを提案するgate
 

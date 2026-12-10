@@ -87,14 +87,16 @@ domain上の関係を議論する時は具体的なedge caseを作り、概念�
 共通referenceの終了条件を満たしたら、次を短くまとめる。
 
 ```text
-Resolved decisions:
-Deferred questions:
-Updated docs:
-Created ADRs:
-Next step:
+解く問題:
+解決した決定:
+保留事項 (実装前 / 後で) と再開条件:
+残る仮説と検証方法・実施時点:
+更新した文書:
+作成したADR:
+次の一手:
 ```
 
-`Deferred questions` は実装前に解くものと、後でよいものを分け、再開条件を添える。合意した案に残る仮説と検証方法・実施時点もsummaryへ含める。`Next step` は `docs-driven-development`、実装、prototype、計測、追加調査、質問票、熟考から1つ推奨する。glossaryやADRに入らない具体的な制約、negative requirement、数値defaultもsummaryに残す。熟考で持ち帰る場合は次の作業を開始せず、再開時に前提から見直す。
+`次の一手` は `docs-driven-development`、実装、prototype、計測、追加調査、質問票、熟考から1つ推奨する。glossaryやADRに入らない具体的な制約、negative requirement、数値defaultもsummaryに残す。熟考で持ち帰る場合は次の作業を開始せず、再開時に前提から見直す。
 
 ## 関連 skill
 

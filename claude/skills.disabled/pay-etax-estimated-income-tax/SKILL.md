@@ -6,6 +6,6 @@ argument-hint: "[第1期|第2期] [対象年] [金額]"
 
 # pay-etax-estimated-income-tax
 
-この skill の詳細手順は `/Users/satokota/.agents/references/pay-etax-estimated-income-tax.md` に集約しています。
+この skill の詳細手順は `~/.agents/references/pay-etax-estimated-income-tax.md` に集約しています。
 
 この skill が発火したら、作業前に必ず上記の参照ファイルを読み、実行中の CLI に対応する手順・チェックリスト・注意事項に従ってください。
