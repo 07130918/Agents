@@ -68,7 +68,7 @@ PR提出前に、現在の変更差分が作る契約とリポジトリ内ドキ
 
 1. `AGENTS.md`と`CLAUDE.md`、README、`docs/`、`.env.example`、OpenAPI、schema、migration、PRテンプレートを必要な範囲で棚卸しする。
 2. 文書index、生成comment、contributing guideから、手書き文書と自動生成文書の正本を区別する。
-3. `AGENTS.md`と`CLAUDE.md`の対称管理など、プロジェクト固有の同期規約を先に確認する。
+3. `AGENTS.md`と`CLAUDE.md`の同期方法 (`CLAUDE.md`から`@AGENTS.md`で取り込む等) など、プロジェクト固有の同期規約を先に確認する。
 
 ### 3. 差分から契約を抽出する
 
@@ -110,7 +110,7 @@ PR提出前に、現在の変更差分が作る契約とリポジトリ内ドキ
 - 文書に記載したcommand、script、route、環境変数がリポジトリに存在することを`rg`などで確認する。
 - DB変更はschema、migration、bootstrap、テーブル定義の同値性を確認する。
 - API変更はrequest・response schema、handler、client、API文書の同値性を確認する。
-- `AGENTS.md`または`CLAUDE.md`を更新した場合は、対称管理規約に従って他方も確認する。
+- `AGENTS.md`または`CLAUDE.md`を更新した場合は、両者の同期規約があればそれに従って他方も確認する。
 - 専用validatorがなければ、少なくとも`git diff --check`と更新Markdownの構文確認を行う。
 
 ### 7. ゲート結果を残す
