@@ -134,5 +134,4 @@ Git worktreeを使って作業場所とbranchを安全に分離し、状態確�
 
 - `issue-to-pr`: issue起点で実装からPR提出まで進める。
 - `create-pr`: 分離したbranchからPRを作成する。
-- `git-diff`: worktree内のbranch差分を確認する。
 - `local-dev-ops`: worktreeごとのlocal開発環境を起動・停止する。

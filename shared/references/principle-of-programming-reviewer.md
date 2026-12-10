@@ -12,7 +12,7 @@ CodexとClaude Codeが共通して使う、言語・プロジェクト非依存�
 
 ## 対象外
 
-- 差分の表示と要約だけが必要な依頼。`git-diff`を使う
+- 差分の表示と要約だけが必要な依頼
 - 観点リストを指定した多角review。`domain-lens-review`を使う
 - security監査。`security-audit`またはsecurity専門reviewerを使う
 - 実装とdocumentationの同期。`sync-docs-code`を使う
