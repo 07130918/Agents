@@ -14,6 +14,10 @@ mkdir -p "${TEST_CONFIG_ROOT}/.claude/skills/tp-local-test"
 printf '%s\n' 'local private skill' >"${TEST_CONFIG_ROOT}/.claude/skills/tp-local-test/SKILL.md"
 mkdir -p "${TEST_CONFIG_ROOT}/.claude/skills/legacy-active"
 printf '%s\n' 'legacy active skill' >"${TEST_CONFIG_ROOT}/.claude/skills/legacy-active/SKILL.md"
+mkdir -p "${TEST_CONFIG_ROOT}/.claude/skills/synced/bucket-test/remote-skill"
+printf '%s\n' 'claude.ai synced skill' >"${TEST_CONFIG_ROOT}/.claude/skills/synced/bucket-test/remote-skill/SKILL.md"
+mkdir -p "${TEST_CONFIG_ROOT}/.claude/skills/.trash/deleted-skill"
+printf '%s\n' 'trashed skill' >"${TEST_CONFIG_ROOT}/.claude/skills/.trash/deleted-skill/SKILL.md"
 mkdir -p "${TEST_CONFIG_ROOT}/.claude/skills.disabled/handoff-prompt"
 printf '%s\n' '退避中の引き継ぎスキル' >"${TEST_CONFIG_ROOT}/.claude/skills.disabled/handoff-prompt/SKILL.md"
 mkdir -p "${TEST_CONFIG_ROOT}/.claude/agents"
@@ -48,6 +52,13 @@ printf '%s\n' '{"mcpServers":{"local-only":{"command":"echo"}}}' >"${TEST_ROOT}/
 cp "${TEST_ROOT}/gemini-mcp-config.json" "${TEST_CONFIG_ROOT}/.gemini/config/mcp_config.json"
 
 AGENTS_LOCAL_CONFIG_ROOT="${TEST_CONFIG_ROOT}" "${ROOT}/scripts/apply-to-local.sh" >/dev/null
+
+for managed_path in synced/bucket-test/remote-skill/SKILL.md .trash/deleted-skill/SKILL.md; do
+  if [ ! -f "${TEST_CONFIG_ROOT}/.claude/skills/${managed_path}" ]; then
+    echo "Claude Codeが管理するskillを削除しないでください: ${managed_path}" >&2
+    exit 1
+  fi
+done
 
 for removed_path in "${removed_paths[@]}"; do
   if [ -e "${TEST_CONFIG_ROOT}/${removed_path}" ]; then
@@ -147,7 +158,7 @@ if [ ! -f "${TEST_CONFIG_ROOT}/.claude/agents.disabled/tp-local-test.md" ]; then
   exit 1
 fi
 
-if ! diff -ru -x 'tp-*' "${ROOT}/claude/skills" "${TEST_CONFIG_ROOT}/.claude/skills" >/dev/null; then
+if ! diff -ru -x 'tp-*' -x synced -x .trash "${ROOT}/claude/skills" "${TEST_CONFIG_ROOT}/.claude/skills" >/dev/null; then
   echo "Applied Claude Code active skills differ from the repository." >&2
   exit 1
 fi

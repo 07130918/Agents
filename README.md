@@ -93,6 +93,7 @@ cp templates/AGENTS.md <プロジェクトルート>/
 - shell snapshots
 - Serena の project memory (`.serena/`)
 - `~/.agents/state/` 配下のruntime state
+- Claude Code が管理する `~/.claude/skills/synced/` (claude.ai から同期された skill) と `~/.claude/skills/.trash/`
 - `tp-management-nippo-insight` を含む `tp-*` の skill / agent / reference
 
 `tp-*` は会社に関する情報を含み得るローカル専用設定です。今後 `tp-` から始まる skill や agent が増えても、この GitHub リポジトリには含めません。

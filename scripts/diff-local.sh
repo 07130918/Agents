@@ -9,7 +9,7 @@ diff -ru -x 'tp-*' "${LOCAL_CONFIG_ROOT}/.agents/skills" "${ROOT}/codex/skills" 
 diff -ru -x 'tp-*.toml' "${LOCAL_CONFIG_ROOT}/.codex/agents" "${ROOT}/codex/agents" || true
 diff -u "${LOCAL_CONFIG_ROOT}/.codex/AGENTS.md" "${ROOT}/codex/AGENTS.md" || true
 diff -u "${LOCAL_CONFIG_ROOT}/.codex/hooks.json" "${ROOT}/codex/hooks.json" || true
-diff -ru -x 'tp-*' "${LOCAL_CONFIG_ROOT}/.claude/skills" "${ROOT}/claude/skills" || true
+diff -ru -x 'tp-*' -x synced -x .trash "${LOCAL_CONFIG_ROOT}/.claude/skills" "${ROOT}/claude/skills" || true
 if [ -e "${LOCAL_CONFIG_ROOT}/.claude/agents" ] || [ -L "${LOCAL_CONFIG_ROOT}/.claude/agents" ]; then
   echo "Claude Code agents are still active at ${LOCAL_CONFIG_ROOT}/.claude/agents"
 fi

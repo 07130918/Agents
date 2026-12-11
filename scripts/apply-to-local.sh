@@ -44,7 +44,9 @@ rsync -a --delete \
   --exclude '.mypy_cache/' \
   "${ROOT}/codex/skills/" "${LOCAL_CONFIG_ROOT}/.agents/skills/"
 rsync -a --delete --exclude 'tp-*.toml' "${ROOT}/codex/agents/" "${LOCAL_CONFIG_ROOT}/.codex/agents/"
-rsync -a --delete --exclude 'tp-*' "${ROOT}/claude/skills/" "${LOCAL_CONFIG_ROOT}/.claude/skills/"
+# synced/はclaude.aiから同期されたskill、.trash/はその同期で外れたskillの退避先で、どちらもClaude Codeが管理する。
+rsync -a --delete --exclude 'tp-*' --exclude '/synced/' --exclude '/.trash/' \
+  "${ROOT}/claude/skills/" "${LOCAL_CONFIG_ROOT}/.claude/skills/"
 rsync -a --delete --exclude 'tp-*' "${ROOT}/claude/skills.disabled/" "${LOCAL_CONFIG_ROOT}/.claude/skills.disabled/"
 rsync -a --delete --exclude 'tp-*.md' "${ROOT}/claude/agents.disabled/" "${LOCAL_CONFIG_ROOT}/.claude/agents.disabled/"
 
