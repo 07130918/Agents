@@ -12,7 +12,7 @@ CodexとClaude Codeが共通して使う、言語・プロジェクト非依存�
 
 ## 対象外
 
-- 差分の表示と要約だけが必要な依頼。`git-diff`を使う
+- 差分の表示と要約だけが必要な依頼
 - 観点リストを指定した多角review。`domain-lens-review`を使う
 - security監査。`security-audit`またはsecurity専門reviewerを使う
 - 実装とdocumentationの同期。`sync-docs-code`を使う
@@ -77,7 +77,7 @@ repository rootと変更pathに適用される`AGENTS.md`、`CLAUDE.md`、`CONTR
 
 ### 2. 対象fingerprintを固定する
 
-通常の単発レビューでは、`Target fingerprint`は`target source`、`base/head SHA`、`working tree (clean/dirty)`の簡易表記でよく、全ファイルhash・skill version hash・`Machine fingerprint` JSON・該当なしsectionの網羅出力は省略してよい。完全fingerprintと厳密schemaは、ハーネス経由、machine-consumable result要求時、または再レビュー比較時だけ出力する。
+通常の単発レビューでは、`Target fingerprint`は`target source`、`base/head SHA`、`working tree (clean/dirty)`の簡易表記でよく、全ファイルhash・skill version hash・`Machine fingerprint` JSON・該当なしsectionの網羅出力は省略してよい。完全fingerprintと厳密schemaは、machine-consumable result要求時、または再レビュー比較時だけ出力する。
 
 完全fingerprintが必要な場合は、レビュー開始前に次を取得し、結果の冒頭へそのまま出力する。
 
@@ -94,7 +94,7 @@ repository rootと変更pathに適用される`AGENTS.md`、`CLAUDE.md`、`CONTR
 
 SHAは短縮せず、`git rev-parse`で得たfull SHAを使う。regular fileのcanonical content hashは`git hash-object --no-filters -- <path>`で取得する。symlinkは参照先fileをdereferenceせず、link targetのbytesそのものを`git hash-object --stdin`でhashする。untracked fileも同じtype別規則で最終file mode / typeとcanonical content hashをmanifestへ含める。通常のcurrent branchレビューではindex diffを別途fingerprintへ追加せず、clean / dirty判定にも使わない。working tree manifestのcontent hashと、commit tree内のproject rulesを示すblob hashを混同しない。fingerprintのいずれかが変わったレビューは別対象であり、異なるfingerprintのgradeは比較しない。
 
-Harnessまたはmachine-consumable resultを要求するcallerには、上記と同じ意味を持つ`popr_target_fingerprint`を次のJSON shapeで返す。これはtarget意味論の正本であり、Markdownはそのhuman-readable renderingとする。JSON bytesを保存またはhashする場合はRFC 8785 JCSを使う。
+machine-consumable resultを要求するcallerには、上記と同じ意味を持つ`popr_target_fingerprint`を次のJSON shapeで返す。これはtarget意味論の正本であり、Markdownはそのhuman-readable renderingとする。JSON bytesを保存またはhashする場合はRFC 8785 JCSを使う。
 
 ```json
 {
@@ -139,7 +139,7 @@ Conditional shapeと順序は次へ固定する。
 - `pr_remote`はPR targetだけ`{"name":"<remote_name>","fetch_url":"<unnormalized_fetch_url>"}`、それ以外はnullとする。
 - `scope.included_paths`は宣言済みrepository相対path/pathspecを重複なくUTF-8 byte順で並べ、repository全体は`["."]`とする。`excluded_paths`は`{"path":"<path>","reason":"<reason>"}`をpath、reasonのUTF-8 byte順で並べる。
 - `skill_versions`はabsolute path、`project_rules`はsource、pathのUTF-8 byte順で並べる。適用ruleがなければ`project_rules: []`とし、架空ruleを補わない。
-- Markdown fingerprintとJSONの対応fieldが1件でも不一致、required fieldを取得不能、またはschema/順序に準拠できない場合は`coverage: Incomplete`かつ`Evaluation deferred`にする。Harnessは独自mappingで補完しない。
+- Markdown fingerprintとJSONの対応fieldが1件でも不一致、required fieldを取得不能、またはschema/順序に準拠できない場合は`coverage: Incomplete`かつ`Evaluation deferred`にする。callerは独自mappingで補完しない。
 
 ### 3. 差分を取得して分割する
 
@@ -275,7 +275,7 @@ MinorとNitは費用対効果で任意対応または別issue候補にする。�
 - project rules: `source=<base|head>:<full SHA> / <path>: <blob hash>`
 
 ## Machine fingerprint
-- Harnessまたはmachine-consumable resultでは、上記schemaの`popr_target_fingerprint` JCS JSONを省略せず出力する
+- machine-consumable resultでは、上記schemaの`popr_target_fingerprint` JCS JSONを省略せず出力する
 
 ## Coverage
 - status: Complete | Incomplete

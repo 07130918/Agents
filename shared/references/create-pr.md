@@ -1,6 +1,6 @@
 # create-pr
 
-現在branchの変更を必要な検証・文書同期の後にcommitし、日本語のPRを提出する。commit権限とmessage形式はglobal指示の共通契約に従う。Issueの初回実装は`issue-to-pr`、レビュー・修正の進行は明示依頼時の`review-remediation-harness`が担当する。
+現在branchの変更を必要な検証・文書同期の後にcommitし、日本語のPRを提出する。commit権限とmessage形式はglobal指示の共通契約に従う。Issueの初回実装は`issue-to-pr`が担当する。
 
 ## 共通契約
 
@@ -33,8 +33,6 @@ AGENTS.md、CI、manifest、Makefileから変更に必要なlint、format、型c
 
 同じコード内容・要件・規約・依存関係・設定・環境へ適用できる成功結果は再利用する。内容不変のcommitだけで一式やり直さない。commit情報に依存する試験、プロジェクトが最終候補で要求する検証、影響を判断できない結果は再実行する。影響のある修正後は文書同期・レビューも必要な範囲で確認する。
 
-ハーネスから独立レビュー済みの候補を受け取った場合、対応する結果を参照する。新しい修正が入ればハーネスへ影響範囲の確認を戻し、旧結果だけで提出しない。
-
 ### 3. Commitを作成する
 
 1. 目的ごとのcommit単位を決め、明示pathをstageする。
@@ -47,7 +45,7 @@ AGENTS.md、CI、manifest、Makefileから変更に必要なlint、format、型c
 
 ## publish_exact_candidate
 
-入力はrepository、許可済みremote、base/head refとfull SHA、scope、提出権限、有効な確認結果。ハーネス経路では独立最終レビューも含む。ここではfile編集、stage、commit、amend、rebase、mergeを行わない。
+入力はrepository、許可済みremote、base/head refとfull SHA、scope、提出権限、有効な確認結果。ここではfile編集、stage、commit、amend、rebase、mergeを行わない。
 
 1. 提出権限と対象repository/remoteを再確認し、準備時のbase refだけを同じ方法でfetchする。
 2. ローカルHEAD・作業branch先端が候補SHAと一致し、working tree/indexがcleanで、取得したbaseが確認済みbase SHAと一致することを確認する。

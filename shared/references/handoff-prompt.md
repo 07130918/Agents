@@ -276,6 +276,5 @@ PR を作成して
 
 - `session-retrospective`: セッションの学びを設定や docs に残すか分類するとき。
 - `create-skill`: 新規 skill 作成や既存 skill 更新をするとき。
-- `git-diff`: 現在 branch の差分サマリーだけを出すとき。
 - `create-pr`: PR を作成するとき。
 - `skill-trigger-regression`: この skill の description や発火条件を更新した後。

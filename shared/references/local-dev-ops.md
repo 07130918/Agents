@@ -77,8 +77,6 @@
 - console error、server log、network failure の有無を確認する。
 - PR 作成前なら、確認内容を PR 本文へ転記できる粒度で残す。
 
-ハーネスから呼ばれた場合、結果は[確認記録](review-harness-records.md)へ保存する。記録形式・証跡の保存方法はこの正本を参照し、ここへ重複定義しない。対象・受入条件・結果・未解決事項を進行役へ返し、必要な修正と再確認へつなぐ。
-
 ## 関連 skill
 
 - `gcp-cloud-run-ops`: Cloud Run / GCP 側の調査と変更。

@@ -29,13 +29,13 @@ printf '%s\n' \
 mkdir -p "${TEST_CONFIG_ROOT}/.claude/skills/tp-sync-probe"
 printf '%s\n' 'local private skill' >"${TEST_CONFIG_ROOT}/.claude/skills/tp-sync-probe/SKILL.md"
 
-mkdir -p "${TEST_CONFIG_ROOT}/.agents/skills/review-remediation-harness/__pycache__"
+mkdir -p "${TEST_CONFIG_ROOT}/.agents/skills/visualize-architecture-flow/scripts/__pycache__"
 printf '%s\n' 'runtime cache' \
-  >"${TEST_CONFIG_ROOT}/.agents/skills/review-remediation-harness/__pycache__/probe.pyc"
+  >"${TEST_CONFIG_ROOT}/.agents/skills/visualize-architecture-flow/scripts/__pycache__/probe.pyc"
 for runtime_cache in .venv .pytest_cache .ruff_cache .mypy_cache; do
-  mkdir -p "${TEST_CONFIG_ROOT}/.agents/skills/review-remediation-harness/${runtime_cache}"
+  mkdir -p "${TEST_CONFIG_ROOT}/.agents/skills/visualize-architecture-flow/scripts/${runtime_cache}"
   printf '%s\n' 'runtime cache' \
-    >"${TEST_CONFIG_ROOT}/.agents/skills/review-remediation-harness/${runtime_cache}/probe"
+    >"${TEST_CONFIG_ROOT}/.agents/skills/visualize-architecture-flow/scripts/${runtime_cache}/probe"
 done
 
 printf '%s\n' '{"entries":[{"path":"~/.agents/skills","exclude":["audit-codex-config","claude-review","sync-probe"]}]}' \
@@ -43,15 +43,13 @@ printf '%s\n' '{"entries":[{"path":"~/.agents/skills","exclude":["audit-codex-co
 
 AGENTS_LOCAL_CONFIG_ROOT="${TEST_CONFIG_ROOT}" "${TEST_REPOSITORY}/scripts/sync-from-local.sh" >/dev/null
 
-if [ ! -f "${TEST_REPOSITORY}/codex/skills/review-remediation-harness/pyproject.toml" ] ||
-  [ ! -f "${TEST_REPOSITORY}/codex/skills/review-remediation-harness/uv.lock" ] ||
-  [ ! -f "${TEST_REPOSITORY}/codex/skills/review-remediation-harness/src/review_harness_artifacts/cli.py" ]; then
-  echo "Review Harness artifact tool must survive the local round trip." >&2
+if [ ! -f "${TEST_REPOSITORY}/codex/skills/visualize-architecture-flow/scripts/validate_standalone_html.py" ]; then
+  echo "Skill scripts must survive the local round trip." >&2
   exit 1
 fi
 
 for runtime_cache in .venv .pytest_cache .ruff_cache .mypy_cache __pycache__; do
-  if [ -e "${TEST_REPOSITORY}/codex/skills/review-remediation-harness/${runtime_cache}" ]; then
+  if [ -e "${TEST_REPOSITORY}/codex/skills/visualize-architecture-flow/scripts/${runtime_cache}" ]; then
     echo "Python runtime cache must not be synced: ${runtime_cache}" >&2
     exit 1
   fi
