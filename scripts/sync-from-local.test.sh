@@ -29,6 +29,11 @@ printf '%s\n' \
 mkdir -p "${TEST_CONFIG_ROOT}/.claude/skills/tp-sync-probe"
 printf '%s\n' 'local private skill' >"${TEST_CONFIG_ROOT}/.claude/skills/tp-sync-probe/SKILL.md"
 
+mkdir -p "${TEST_CONFIG_ROOT}/.claude/skills/synced/bucket-test/remote-skill"
+printf '%s\n' 'claude.ai synced skill' >"${TEST_CONFIG_ROOT}/.claude/skills/synced/bucket-test/remote-skill/SKILL.md"
+mkdir -p "${TEST_CONFIG_ROOT}/.claude/skills/.trash/deleted-skill"
+printf '%s\n' 'trashed skill' >"${TEST_CONFIG_ROOT}/.claude/skills/.trash/deleted-skill/SKILL.md"
+
 mkdir -p "${TEST_CONFIG_ROOT}/.agents/skills/visualize-architecture-flow/scripts/__pycache__"
 printf '%s\n' 'runtime cache' \
   >"${TEST_CONFIG_ROOT}/.agents/skills/visualize-architecture-flow/scripts/__pycache__/probe.pyc"
@@ -62,6 +67,11 @@ fi
 
 if [ -e "${TEST_REPOSITORY}/claude/skills/tp-sync-probe" ]; then
   echo "Local tp-* skill must not be synced into the repository." >&2
+  exit 1
+fi
+
+if [ -e "${TEST_REPOSITORY}/claude/skills/synced" ] || [ -e "${TEST_REPOSITORY}/claude/skills/.trash" ]; then
+  echo "Claude Codeが管理するskillをrepositoryへ同期しないでください。" >&2
   exit 1
 fi
 

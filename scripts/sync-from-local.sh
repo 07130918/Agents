@@ -32,7 +32,9 @@ rsync -a --delete --delete-excluded \
   --exclude '.mypy_cache/' \
   "${LOCAL_CONFIG_ROOT}/.agents/skills/" "${ROOT}/codex/skills/"
 mkdir -p "${ROOT}/claude/skills"
-rsync -a --delete --delete-excluded --exclude 'tp-*' "${LOCAL_CONFIG_ROOT}/.claude/skills/" "${ROOT}/claude/skills/"
+# Claude Codeが管理するsynced/と.trash/は、個人のskillを含み得るためrepositoryへ入れない。
+rsync -a --delete --delete-excluded --exclude 'tp-*' --exclude '/synced/' --exclude '/.trash/' \
+  "${LOCAL_CONFIG_ROOT}/.claude/skills/" "${ROOT}/claude/skills/"
 rsync -a --delete --delete-excluded --exclude 'tp-*' "${LOCAL_CONFIG_ROOT}/.claude/skills.disabled/" "${ROOT}/claude/skills.disabled/"
 rsync -a --delete --delete-excluded --exclude 'tp-*.md' "${LOCAL_CONFIG_ROOT}/.claude/agents.disabled/" "${ROOT}/claude/agents.disabled/"
 
